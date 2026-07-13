@@ -1,176 +1,61 @@
 <!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>민수영 포트폴리오</title>
+    <title>민수영 포트폴리오 | 홈</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#FF7F50',
-                        'primary-light': '#FFA07A',
-                        'primary-dark': '#FF6347',
-                        'text-main': '#333333',
-                        'text-muted': '#666666',
-                        'bg-main': '#FFFFFF',
-                        'bg-sec': '#F9F9F9',
-                        'border-col': '#EAEAEA',
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.6s ease-in-out',
-                        'slide-up': 'slideUp 0.8s ease-out forwards',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' },
-                        },
-                        slideUp: {
-                            '0%': { opacity: '0', transform: 'translateY(30px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        }
-                    }
-                }
-            }
+        tailwind.config = { 
+            darkMode: 'class', 
+            theme: { 
+                extend: { 
+                    fontFamily: { sans: ['Noto Sans KR', 'sans-serif'] },
+                    colors: { 
+                        primary: '#77AAAD', 
+                        secondary: '#9DC3C1',
+                        accent: '#D8E6E7',
+                        textMuted: '#6E7783',
+                    } 
+                } 
+            } 
         }
-    </script>
-    <script>
-        // 초기 로드 시 다크모드 상태 확인 (깜빡임 방지)
         if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
         }
     </script>
 </head>
-<body class="text-text-main bg-bg-main dark:bg-gray-900 dark:text-gray-100 flex flex-col min-h-screen leading-relaxed font-sans transition-colors duration-300">
-    
-    <header class="fixed top-0 left-0 w-full bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm shadow-[0_2px_10px_rgba(0,0,0,0.05)] dark:shadow-[0_2px_10px_rgba(0,0,0,0.4)] z-50 py-5 transition-colors duration-300">
-        <div class="w-full max-w-[1200px] mx-auto px-5 flex justify-between items-center">
-            <a href="#hero" class="text-2xl font-bold text-primary hover:text-primary-dark transition-colors cursor-pointer">민수영</a>
-            <div class="flex items-center gap-2 md:gap-6">
-                <!-- 테마 토글 버튼 -->
-                <button id="theme-toggle" type="button" class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg text-sm p-2 transition-colors">
-                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-                </button>
-                <nav class="hidden md:flex gap-6 items-center">
-                    <a href="#hero" class="font-semibold transition-colors duration-200 hover:text-primary text-text-main dark:text-gray-300 dark:hover:text-primary">홈</a>
-                    <a href="#about" class="font-semibold transition-colors duration-200 hover:text-primary text-text-main dark:text-gray-300 dark:hover:text-primary">소개</a>
-                    <a href="#strengths" class="font-semibold transition-colors duration-200 hover:text-primary text-text-main dark:text-gray-300 dark:hover:text-primary">강점</a>
-                    <a href="#contact" class="inline-block py-2.5 px-6 rounded-md text-base font-semibold transition-all duration-300 hover:-translate-y-0.5 bg-transparent text-primary border-2 border-primary hover:bg-primary hover:text-white dark:hover:bg-primary">함께하기</a>
+<body class="bg-gray-50 dark:bg-gray-950 text-textMuted dark:text-gray-300 min-h-screen transition-colors duration-300 font-sans text-lg">
+    <header class="fixed top-0 left-0 w-full bg-white/90 dark:bg-gray-900/90 backdrop-blur shadow-sm z-50 py-6">
+        <div class="w-full max-w-[1000px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-bold text-primary">Min Suyoung</a>
+            <div class="flex items-center gap-8">
+                <button id="theme-toggle" class="px-5 py-2 rounded-lg bg-accent dark:bg-gray-800 text-sm font-medium hover:bg-secondary transition">테마 변경</button>
+                <nav class="flex gap-8 text-xl">
+                    <a href="index.html" class="font-semibold text-primary">홈</a>
+                    <a href="about.html" class="hover:text-primary">소개</a>
+                    <a href="strengths.html" class="hover:text-primary">강점</a>
+                    <a href="contact.html" class="hover:text-primary">함께하기</a>
                 </nav>
             </div>
         </div>
     </header>
-
-    <main class="flex-1 animate-fade-in flex flex-col">
-        <!-- scroll-mt-[76px]를 통해 고정 헤더에 가려지지 않게 여백 추가 -->
-        <section id="hero" class="scroll-mt-[76px] flex-1 flex items-center justify-center text-center bg-gradient-to-br from-white to-bg-sec dark:from-gray-900 dark:to-gray-800 min-h-screen py-20 transition-colors duration-300">
-            <div class="w-full max-w-[1200px] mx-auto px-5 animate-slide-up">
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-text-main dark:text-white transition-colors duration-300">안녕하세요, <span class="text-primary">민수영</span>입니다.</h1>
-                <p class="text-xl md:text-2xl text-text-muted dark:text-gray-400 mb-10 font-light transition-colors duration-300">"모르는 걸 두려워하지 말자"</p>
-                <!-- 부드러운 스크롤 CTA 버튼 -->
-                <a href="#about" class="inline-block py-3 px-8 rounded-md text-base font-semibold transition-all duration-300 hover:-translate-y-0.5 bg-primary text-white border border-transparent hover:bg-primary-dark shadow-sm">저를 소개합니다</a>
-            </div>
-        </section>
-
-        <section id="about" class="scroll-mt-[76px] bg-bg-main dark:bg-gray-900 min-h-screen flex items-center py-20 transition-colors duration-300 border-t border-border-col/50 dark:border-gray-800/50">
-            <div class="w-full max-w-[1200px] mx-auto px-5">
-                <h2 class="text-4xl font-bold mb-12 text-center text-text-main dark:text-white transition-colors duration-300">About Me</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
-                    <div class="w-full flex justify-center items-center">
-                        <img src="https://avatars.githubusercontent.com/u/65070885?v=4" alt="민수영 프로필" class="w-full max-w-[320px] aspect-square rounded-full object-cover shadow-[0_8px_25px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_25px_rgba(0,0,0,0.5)] border-4 border-white dark:border-gray-800 transition-colors duration-300">
-                    </div>
-                    <div>
-                        <h3 class="text-2xl lg:text-3xl mb-4 text-primary font-bold">성장하는 개발자</h3>
-                        <p class="text-lg text-text-muted dark:text-gray-400 mb-4 transition-colors duration-300">
-                            새로운 기술과 도전을 마주할 때, 두려움보다는 호기심이 앞섭니다. 
-                            함께 일할 동료 개발자들에게 신뢰를 주고, 더 나은 코드를 위해 끊임없이 고민합니다.
-                        </p>
-                        <p class="text-lg text-text-muted dark:text-gray-400 mb-6 transition-colors duration-300">
-                            데이터와 인공지능 분야의 기술을 탐구하며, 실질적인 문제를 해결하는 것에 흥미를 느낍니다.
-                        </p>
-                        <h4 class="mt-8 mb-3 text-text-main dark:text-white font-bold text-lg transition-colors duration-300">사용 가능 스택</h4>
-                        <div class="flex flex-wrap gap-2.5">
-                            <span class="bg-bg-sec dark:bg-gray-800 text-text-main dark:text-gray-200 py-2 px-4 rounded-full text-sm font-semibold border border-border-col dark:border-gray-700 shadow-sm transition-colors duration-300">Python</span>
-                            <span class="bg-bg-sec dark:bg-gray-800 text-text-main dark:text-gray-200 py-2 px-4 rounded-full text-sm font-semibold border border-border-col dark:border-gray-700 shadow-sm transition-colors duration-300">LangChain</span>
-                            <span class="bg-bg-sec dark:bg-gray-800 text-text-main dark:text-gray-200 py-2 px-4 rounded-full text-sm font-semibold border border-border-col dark:border-gray-700 shadow-sm transition-colors duration-300">LangGraph</span>
-                            <span class="bg-bg-sec dark:bg-gray-800 text-text-main dark:text-gray-200 py-2 px-4 rounded-full text-sm font-semibold border border-border-col dark:border-gray-700 shadow-sm transition-colors duration-300">PyTorch</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="strengths" class="scroll-mt-[76px] bg-bg-sec dark:bg-gray-800 min-h-screen flex flex-col justify-center py-20 transition-colors duration-300">
-            <div class="w-full max-w-[1200px] mx-auto px-5">
-                <h2 class="text-4xl font-bold mb-12 text-center text-text-main dark:text-white transition-colors duration-300">나를 표현하는 3가지 강점</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="bg-bg-main dark:bg-gray-900 p-8 lg:p-10 rounded-xl shadow-[0_4px_6px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_6px_rgba(0,0,0,0.4)] text-center transition-all duration-300 hover:-translate-y-2.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_10px_20px_rgba(0,0,0,0.6)] border-t-4 border-primary">
-                        <div class="w-[60px] h-[60px] bg-primary-light rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl font-bold">1</div>
-                        <h3 class="text-xl font-bold mb-3 text-text-main dark:text-white transition-colors duration-300">꾸준함</h3>
-                        <p class="text-text-muted dark:text-gray-400 transition-colors duration-300">어제보다 나은 오늘을 위해, 매일 조금씩 성장하는 것을 목표로 합니다. 단기적인 성과보다는 장기적인 안목으로 묵묵히 걸어갑니다.</p>
-                    </div>
-                    <div class="bg-bg-main dark:bg-gray-900 p-8 lg:p-10 rounded-xl shadow-[0_4px_6px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_6px_rgba(0,0,0,0.4)] text-center transition-all duration-300 hover:-translate-y-2.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_10px_20px_rgba(0,0,0,0.6)] border-t-4 border-primary">
-                        <div class="w-[60px] h-[60px] bg-primary-light rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl font-bold">2</div>
-                        <h3 class="text-xl font-bold mb-3 text-text-main dark:text-white transition-colors duration-300">유연함</h3>
-                        <p class="text-text-muted dark:text-gray-400 transition-colors duration-300">변화하는 환경과 기술 트렌드에 빠르게 적응합니다. 고정관념에 얽매이지 않고, 팀과 프로젝트에 가장 적합한 방식을 찾아갑니다.</p>
-                    </div>
-                    <div class="bg-bg-main dark:bg-gray-900 p-8 lg:p-10 rounded-xl shadow-[0_4px_6px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_6px_rgba(0,0,0,0.4)] text-center transition-all duration-300 hover:-translate-y-2.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_10px_20px_rgba(0,0,0,0.6)] border-t-4 border-primary">
-                        <div class="w-[60px] h-[60px] bg-primary-light rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl font-bold">3</div>
-                        <h3 class="text-xl font-bold mb-3 text-text-main dark:text-white transition-colors duration-300">두려워도 나아가기</h3>
-                        <p class="text-text-muted dark:text-gray-400 transition-colors duration-300">경험해보지 않은 문제 앞에서도 주저하지 않습니다. 실패를 배움의 과정으로 여기며, 해결책을 찾을 때까지 끈기 있게 도전합니다.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="scroll-mt-[76px] bg-bg-main dark:bg-gray-900 min-h-[calc(100vh-80px)] flex flex-col justify-center py-20 transition-colors duration-300 border-t border-border-col/50 dark:border-gray-800/50">
-            <div class="w-full max-w-[1200px] mx-auto px-5 text-center">
-                <div class="max-w-[600px] mx-auto">
-                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-text-main dark:text-white transition-colors duration-300">함께 성장할 준비가 되셨나요?</h2>
-                    <p class="text-lg md:text-xl text-text-muted dark:text-gray-400 mb-8 transition-colors duration-300">신뢰할 수 있는 동료로서, 함께 가치 있는 프로젝트를 만들어가고 싶습니다.</p>
-                    <a href="mailto:example@email.com" class="inline-block py-3 px-8 rounded-md text-base font-semibold transition-all duration-300 hover:-translate-y-0.5 bg-primary text-white border border-transparent hover:bg-primary-dark shadow-sm">커피챗 제안하기</a>
-                </div>
-            </div>
+    <main class="pt-40 pb-20 px-6">
+        <section class="max-w-[700px] mx-auto bg-accent dark:bg-gray-800 p-16 rounded-3xl shadow-xl border border-primary/20 dark:border-gray-700 text-center">
+            <img src="https://avatars.githubusercontent.com/u/65070885?v=4" alt="Profile" class="w-48 h-48 mx-auto rounded-full mb-10 border-4 border-primary object-cover shadow-lg">
+            
+            <p class="text-primary font-bold text-xl mb-4">자연어처리 엔지니어</p>
+            <h1 class="text-6xl font-bold mb-8 text-gray-800 dark:text-gray-100 tracking-tight">안녕하세요, <span class="text-primary">Min Suyoung</span>입니다.</h1>
+            <p class="text-2xl text-textMuted dark:text-gray-400 mb-12 font-light leading-relaxed">"모르는 걸 두려워하지 말자"</p>
+            <a href="about.html" class="inline-block py-5 px-12 rounded-2xl bg-primary text-white text-xl font-semibold hover:bg-secondary transition-all">저를 소개합니다</a>
         </section>
     </main>
-
-    <footer class="bg-text-main dark:bg-gray-950 text-white text-center py-8 mt-auto transition-colors duration-300">
-        <div class="w-full max-w-[1200px] mx-auto px-5">
-            <p>&copy; 2026 민수영 (Min Sooyoung). All rights reserved.</p>
-        </div>
-    </footer>
-
+    <footer class="text-center py-10 text-gray-500 dark:text-gray-600 text-lg">&copy; 2026 Min Suyoung. All rights reserved.</footer>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const themeToggleBtn = document.getElementById('theme-toggle');
-            const darkIcon = document.getElementById('theme-toggle-dark-icon');
-            const lightIcon = document.getElementById('theme-toggle-light-icon');
-
-            // 아이콘 렌더링 초기화
-            if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                lightIcon.classList.remove('hidden');
-            } else {
-                darkIcon.classList.remove('hidden');
-            }
-
-            // 테마 토글 버튼 클릭 이벤트
-            themeToggleBtn.addEventListener('click', function() {
-                darkIcon.classList.toggle('hidden');
-                lightIcon.classList.toggle('hidden');
-
-                if (document.documentElement.classList.contains('dark')) {
-                    document.documentElement.classList.remove('dark');
-                    localStorage.setItem('color-theme', 'light');
-                } else {
-                    document.documentElement.classList.add('dark');
-                    localStorage.setItem('color-theme', 'dark');
-                }
-            });
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('color-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
         });
     </script>
 </body>
