@@ -4,37 +4,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>민수영 포트폴리오 | 홈</title>
-    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF7F50',
+                        'primary-light': '#FFA07A',
+                        'primary-dark': '#FF6347',
+                        'text-main': '#333333',
+                        'text-muted': '#666666',
+                        'bg-main': '#FFFFFF',
+                        'bg-sec': '#F9F9F9',
+                        'border-col': '#EAEAEA',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.4s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-    <header>
-        <div class="container nav-content">
-            <div class="logo">민수영</div>
-            <nav class="main-nav">
-                <!-- 현재 페이지 활성화 표시 (active) -->
-                <a href="index.html" class="nav-link active">홈</a>
-                <a href="about.html" class="nav-link">소개</a>
-                <a href="strengths.html" class="nav-link">강점</a>
-                <a href="contact.html" class="btn btn-outline nav-link">함께하기</a>
+<body class="text-text-main bg-bg-main flex flex-col min-h-screen leading-relaxed font-sans">
+    <header class="fixed top-0 left-0 w-full bg-white/95 shadow-[0_2px_10px_rgba(0,0,0,0.05)] z-50 py-5">
+        <div class="w-full max-w-[1200px] mx-auto px-5 flex justify-between items-center">
+            <div class="text-2xl font-bold text-primary">민수영</div>
+            <nav class="hidden md:flex gap-6 items-center">
+                <a href="index.html" class="font-semibold transition-colors duration-200 text-primary">홈</a>
+                <a href="about.html" class="font-semibold transition-colors duration-200 hover:text-primary text-text-main">소개</a>
+                <a href="strengths.html" class="font-semibold transition-colors duration-200 hover:text-primary text-text-main">강점</a>
+                <a href="contact.html" class="inline-block py-2.5 px-6 rounded-md text-base font-semibold transition-all duration-300 hover:-translate-y-0.5 bg-transparent text-primary border-2 border-primary hover:bg-primary hover:text-white">함께하기</a>
             </nav>
         </div>
     </header>
 
-    <main>
-        <section id="hero">
-            <div class="container">
-                <div class="hero-content">
-                    <h1>안녕하세요, <span>민수영</span>입니다.</h1>
-                    <p class="catchphrase">"모르는 걸 두려워하지 말자"</p>
-                    <a href="about.html" class="btn">저를 소개합니다</a>
-                </div>
+    <main class="flex-1 pt-[76px] animate-fade-in flex flex-col">
+        <section id="hero" class="flex-1 flex items-center justify-center text-center bg-gradient-to-br from-white to-bg-sec min-h-[calc(100vh-160px)] py-20">
+            <div class="w-full max-w-[1200px] mx-auto px-5">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-text-main">안녕하세요, <span class="text-primary">민수영</span>입니다.</h1>
+                <p class="text-xl md:text-2xl text-text-muted mb-10 font-light">"모르는 걸 두려워하지 말자"</p>
+                <a href="about.html" class="inline-block py-3 px-8 rounded-md text-base font-semibold transition-all duration-300 hover:-translate-y-0.5 bg-primary text-white border border-transparent hover:bg-primary-dark shadow-sm">저를 소개합니다</a>
             </div>
         </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 민수영 (Min Sooyoung). All rights reserved.</p>
+    <footer class="bg-text-main text-white text-center py-8 mt-auto">
+        <div class="w-full max-w-[1200px] mx-auto px-5">
+            <p>&copy; 2026 민수영 (Min Suyoung). All rights reserved.</p>
         </div>
     </footer>
 </body>
