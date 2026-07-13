@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
@@ -32,49 +33,87 @@
             }
         }
     </script>
+    <script>
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
 </head>
-<body class="text-text-main bg-bg-main flex flex-col min-h-screen leading-relaxed font-sans">
-    <header class="fixed top-0 left-0 w-full bg-white/95 shadow-[0_2px_10px_rgba(0,0,0,0.05)] z-50 py-5">
+<body class="text-text-main bg-bg-main dark:bg-gray-900 dark:text-gray-100 flex flex-col min-h-screen leading-relaxed font-sans transition-colors duration-300">
+    <header class="fixed top-0 left-0 w-full bg-white/95 dark:bg-gray-900/95 shadow-[0_2px_10px_rgba(0,0,0,0.05)] dark:shadow-[0_2px_10px_rgba(0,0,0,0.4)] z-50 py-5 transition-colors duration-300">
         <div class="w-full max-w-[1200px] mx-auto px-5 flex justify-between items-center">
             <div class="text-2xl font-bold text-primary">민수영</div>
-            <nav class="hidden md:flex gap-6 items-center">
-                <a href="index.html" class="font-semibold transition-colors duration-200 hover:text-primary text-text-main">홈</a>
-                <a href="about.html" class="font-semibold transition-colors duration-200 hover:text-primary text-text-main">소개</a>
-                <a href="strengths.html" class="font-semibold transition-colors duration-200 text-primary">강점</a>
-                <a href="contact.html" class="inline-block py-2.5 px-6 rounded-md text-base font-semibold transition-all duration-300 hover:-translate-y-0.5 bg-transparent text-primary border-2 border-primary hover:bg-primary hover:text-white">함께하기</a>
-            </nav>
+            <div class="flex items-center gap-2 md:gap-6">
+                <button id="theme-toggle" type="button" class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg text-sm p-2 transition-colors">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                </button>
+                <nav class="hidden md:flex gap-6 items-center">
+                    <a href="index.html" class="font-semibold transition-colors duration-200 hover:text-primary text-text-main dark:text-gray-300 dark:hover:text-primary">홈</a>
+                    <a href="about.html" class="font-semibold transition-colors duration-200 hover:text-primary text-text-main dark:text-gray-300 dark:hover:text-primary">소개</a>
+                    <a href="strengths.html" class="font-semibold transition-colors duration-200 text-primary">강점</a>
+                    <a href="contact.html" class="inline-block py-2.5 px-6 rounded-md text-base font-semibold transition-all duration-300 hover:-translate-y-0.5 bg-transparent text-primary border-2 border-primary hover:bg-primary hover:text-white dark:hover:bg-primary">함께하기</a>
+                </nav>
+            </div>
         </div>
     </header>
 
     <main class="flex-1 pt-[76px] animate-fade-in flex flex-col">
-        <section id="strengths" class="bg-bg-sec min-h-[calc(100vh-160px)] flex flex-col justify-center py-20">
+        <section id="strengths" class="bg-bg-sec dark:bg-gray-800 min-h-[calc(100vh-160px)] flex flex-col justify-center py-20 transition-colors duration-300">
             <div class="w-full max-w-[1200px] mx-auto px-5">
-                <h2 class="text-4xl font-bold mb-12 text-center text-text-main">나를 표현하는 3가지 강점</h2>
+                <h2 class="text-4xl font-bold mb-12 text-center text-text-main dark:text-white transition-colors duration-300">나를 표현하는 3가지 강점</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="bg-bg-main p-8 lg:p-10 rounded-xl shadow-[0_4px_6px_rgba(0,0,0,0.05)] text-center transition-transform duration-300 hover:-translate-y-2.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.1)] border-t-4 border-primary">
+                    <div class="bg-bg-main dark:bg-gray-900 p-8 lg:p-10 rounded-xl shadow-[0_4px_6px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_6px_rgba(0,0,0,0.4)] text-center transition-all duration-300 hover:-translate-y-2.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_10px_20px_rgba(0,0,0,0.6)] border-t-4 border-primary">
                         <div class="w-[60px] h-[60px] bg-primary-light rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl font-bold">1</div>
-                        <h3 class="text-xl font-bold mb-3 text-text-main">꾸준함</h3>
-                        <p class="text-text-muted">어제보다 나은 오늘을 위해, 매일 조금씩 성장하는 것을 목표로 합니다. 단기적인 성과보다는 장기적인 안목으로 묵묵히 걸어갑니다.</p>
+                        <h3 class="text-xl font-bold mb-3 text-text-main dark:text-white transition-colors duration-300">꾸준함</h3>
+                        <p class="text-text-muted dark:text-gray-400 transition-colors duration-300">어제보다 나은 오늘을 위해, 매일 조금씩 성장하는 것을 목표로 합니다. 단기적인 성과보다는 장기적인 안목으로 묵묵히 걸어갑니다.</p>
                     </div>
-                    <div class="bg-bg-main p-8 lg:p-10 rounded-xl shadow-[0_4px_6px_rgba(0,0,0,0.05)] text-center transition-transform duration-300 hover:-translate-y-2.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.1)] border-t-4 border-primary">
+                    <div class="bg-bg-main dark:bg-gray-900 p-8 lg:p-10 rounded-xl shadow-[0_4px_6px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_6px_rgba(0,0,0,0.4)] text-center transition-all duration-300 hover:-translate-y-2.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_10px_20px_rgba(0,0,0,0.6)] border-t-4 border-primary">
                         <div class="w-[60px] h-[60px] bg-primary-light rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl font-bold">2</div>
-                        <h3 class="text-xl font-bold mb-3 text-text-main">유연함</h3>
-                        <p class="text-text-muted">변화하는 환경과 기술 트렌드에 빠르게 적응합니다. 고정관념에 얽매이지 않고, 팀과 프로젝트에 가장 적합한 방식을 찾아갑니다.</p>
+                        <h3 class="text-xl font-bold mb-3 text-text-main dark:text-white transition-colors duration-300">유연함</h3>
+                        <p class="text-text-muted dark:text-gray-400 transition-colors duration-300">변화하는 환경과 기술 트렌드에 빠르게 적응합니다. 고정관념에 얽매이지 않고, 팀과 프로젝트에 가장 적합한 방식을 찾아갑니다.</p>
                     </div>
-                    <div class="bg-bg-main p-8 lg:p-10 rounded-xl shadow-[0_4px_6px_rgba(0,0,0,0.05)] text-center transition-transform duration-300 hover:-translate-y-2.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.1)] border-t-4 border-primary">
+                    <div class="bg-bg-main dark:bg-gray-900 p-8 lg:p-10 rounded-xl shadow-[0_4px_6px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_6px_rgba(0,0,0,0.4)] text-center transition-all duration-300 hover:-translate-y-2.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_10px_20px_rgba(0,0,0,0.6)] border-t-4 border-primary">
                         <div class="w-[60px] h-[60px] bg-primary-light rounded-full mx-auto mb-6 flex items-center justify-center text-white text-2xl font-bold">3</div>
-                        <h3 class="text-xl font-bold mb-3 text-text-main">두려워도 나아가기</h3>
-                        <p class="text-text-muted">경험해보지 않은 문제 앞에서도 주저하지 않습니다. 실패를 배움의 과정으로 여기며, 해결책을 찾을 때까지 끈기 있게 도전합니다.</p>
+                        <h3 class="text-xl font-bold mb-3 text-text-main dark:text-white transition-colors duration-300">두려워도 나아가기</h3>
+                        <p class="text-text-muted dark:text-gray-400 transition-colors duration-300">경험해보지 않은 문제 앞에서도 주저하지 않습니다. 실패를 배움의 과정으로 여기며, 해결책을 찾을 때까지 끈기 있게 도전합니다.</p>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="bg-text-main text-white text-center py-8 mt-auto">
+    <footer class="bg-text-main dark:bg-gray-950 text-white text-center py-8 mt-auto transition-colors duration-300">
         <div class="w-full max-w-[1200px] mx-auto px-5">
-            <p>&copy; 2026 민수영 (Min Suyoung). All rights reserved.</p>
+            <p>&copy; 2026 민수영 (Min Sooyoung). All rights reserved.</p>
         </div>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const darkIcon = document.getElementById('theme-toggle-dark-icon');
+            const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+            if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                lightIcon.classList.remove('hidden');
+            } else {
+                darkIcon.classList.remove('hidden');
+            }
+
+            themeToggleBtn.addEventListener('click', function() {
+                darkIcon.classList.toggle('hidden');
+                lightIcon.classList.toggle('hidden');
+
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
