@@ -28,7 +28,9 @@
             color: var(--text-main);
             background-color: var(--bg-color);
             line-height: 1.6;
-            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
         /* Typography */
@@ -77,6 +79,43 @@
             padding: 20px 0;
         }
 
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:not(.btn):hover, .nav-link.active:not(.btn) {
+            color: var(--primary-color);
+        }
+
+        /* Routing (MPA Simulation) */
+        main {
+            flex: 1;
+            padding-top: 76px; /* Offset for header */
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+            min-height: calc(100vh - 76px - 84px); /* Full height minus header and footer */
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .nav-content {
             display: flex;
             justify-content: space-between;
@@ -121,13 +160,15 @@
 
         /* Hero Section */
         #hero {
-            height: 100vh;
-            display: flex;
+            display: none;
             align-items: center;
             justify-content: center;
             text-align: center;
             background: linear-gradient(135deg, #fff 0%, var(--bg-secondary) 100%);
-            padding-top: 80px; /* Offset for header */
+        }
+
+        #hero.page.active {
+            display: flex;
         }
 
         .hero-content h1 {
@@ -313,82 +354,87 @@
     <header>
         <div class="container nav-content">
             <div class="logo">민수영</div>
-            <nav>
-                <a href="#contact" class="btn btn-outline scroll-link">함께하기</a>
+            <nav class="main-nav">
+                <a href="#hero" class="nav-link">홈</a>
+                <a href="#about" class="nav-link">소개</a>
+                <a href="#strengths" class="nav-link">강점</a>
+                <a href="#contact" class="btn btn-outline nav-link">함께하기</a>
             </nav>
         </div>
     </header>
 
-    <section id="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>안녕하세요, <span>민수영</span>입니다.</h1>
-                <p class="catchphrase">"모르는 걸 두려워하지 말자"</p>
-                <a href="#about" class="btn scroll-link">저를 소개합니다</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="about-grid">
-                <div class="about-image-container">
-                    <img src="https://avatars.githubusercontent.com/u/65070885?v=4" alt="민수영 프로필" class="about-profile-img">
+    <main id="app">
+        <section id="hero" class="page">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>안녕하세요, <span>민수영</span>입니다.</h1>
+                    <p class="catchphrase">"모르는 걸 두려워하지 말자"</p>
+                    <a href="#about" class="btn">저를 소개합니다</a>
                 </div>
-                <div class="about-text">
-                    <h3>성장하는 개발자</h3>
-                    <p>
-                        새로운 기술과 도전을 마주할 때, 두려움보다는 호기심이 앞섭니다. 
-                        함께 일할 동료 개발자들에게 신뢰를 주고, 더 나은 코드를 위해 끊임없이 고민합니다.
-                    </p>
-                    <p>
-                        데이터와 인공지능 분야의 기술을 탐구하며, 실질적인 문제를 해결하는 것에 흥미를 느낍니다.
-                    </p>
-                    <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">사용 가능 스택</h4>
-                    <div class="tech-stack">
-                        <span class="tech-badge">Python</span>
-                        <span class="tech-badge">LangChain</span>
-                        <span class="tech-badge">LangGraph</span>
-                        <span class="tech-badge">PyTorch</span>
+            </div>
+        </section>
+
+        <section id="about" class="page">
+            <div class="container">
+                <h2>About Me</h2>
+                <div class="about-grid">
+                    <div class="about-image-container">
+                        <img src="https://avatars.githubusercontent.com/u/65070885?v=4" alt="민수영 프로필" class="about-profile-img">
+                    </div>
+                    <div class="about-text">
+                        <h3>성장하는 개발자</h3>
+                        <p>
+                            새로운 기술과 도전을 마주할 때, 두려움보다는 호기심이 앞섭니다. 
+                            함께 일할 동료 개발자들에게 신뢰를 주고, 더 나은 코드를 위해 끊임없이 고민합니다.
+                        </p>
+                        <p>
+                            데이터와 인공지능 분야의 기술을 탐구하며, 실질적인 문제를 해결하는 것에 흥미를 느낍니다.
+                        </p>
+                        <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">사용 가능 스택</h4>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">LangChain</span>
+                            <span class="tech-badge">LangGraph</span>
+                            <span class="tech-badge">PyTorch</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="strengths">
-        <div class="container">
-            <h2>나를 표현하는 3가지 강점</h2>
-            <div class="strengths-grid">
-                <div class="strength-card">
-                    <div class="strength-icon">1</div>
-                    <h3>꾸준함</h3>
-                    <p>어제보다 나은 오늘을 위해, 매일 조금씩 성장하는 것을 목표로 합니다. 단기적인 성과보다는 장기적인 안목으로 묵묵히 걸어갑니다.</p>
-                </div>
-                <div class="strength-card">
-                    <div class="strength-icon">2</div>
-                    <h3>유연함</h3>
-                    <p>변화하는 환경과 기술 트렌드에 빠르게 적응합니다. 고정관념에 얽매이지 않고, 팀과 프로젝트에 가장 적합한 방식을 찾아갑니다.</p>
-                </div>
-                <div class="strength-card">
-                    <div class="strength-icon">3</div>
-                    <h3>두려워도 나아가기</h3>
-                    <p>경험해보지 않은 문제 앞에서도 주저하지 않습니다. 실패를 배움의 과정으로 여기며, 해결책을 찾을 때까지 끈기 있게 도전합니다.</p>
+        <section id="strengths" class="page">
+            <div class="container">
+                <h2>나를 표현하는 3가지 강점</h2>
+                <div class="strengths-grid">
+                    <div class="strength-card">
+                        <div class="strength-icon">1</div>
+                        <h3>꾸준함</h3>
+                        <p>어제보다 나은 오늘을 위해, 매일 조금씩 성장하는 것을 목표로 합니다. 단기적인 성과보다는 장기적인 안목으로 묵묵히 걸어갑니다.</p>
+                    </div>
+                    <div class="strength-card">
+                        <div class="strength-icon">2</div>
+                        <h3>유연함</h3>
+                        <p>변화하는 환경과 기술 트렌드에 빠르게 적응합니다. 고정관념에 얽매이지 않고, 팀과 프로젝트에 가장 적합한 방식을 찾아갑니다.</p>
+                    </div>
+                    <div class="strength-card">
+                        <div class="strength-icon">3</div>
+                        <h3>두려워도 나아가기</h3>
+                        <p>경험해보지 않은 문제 앞에서도 주저하지 않습니다. 실패를 배움의 과정으로 여기며, 해결책을 찾을 때까지 끈기 있게 도전합니다.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="contact">
-        <div class="container">
-            <div class="contact-content">
-                <h2>함께 성장할 준비가 되셨나요?</h2>
-                <p>신뢰할 수 있는 동료로서, 함께 가치 있는 프로젝트를 만들어가고 싶습니다.</p>
-                <a href="mailto:example@email.com" class="btn" onclick="alert('실제 구현 시 이메일 링크가 연결됩니다.'); return false;">커피챗 제안하기</a>
+        <section id="contact" class="page">
+            <div class="container">
+                <div class="contact-content">
+                    <h2>함께 성장할 준비가 되셨나요?</h2>
+                    <p>신뢰할 수 있는 동료로서, 함께 가치 있는 프로젝트를 만들어가고 싶습니다.</p>
+                    <a href="mailto:example@email.com" class="btn" onclick="alert('실제 구현 시 이메일 링크가 연결됩니다.'); return false;">커피챗 제안하기</a>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <footer>
         <div class="container">
@@ -397,26 +443,38 @@
     </footer>
 
     <script>
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('.scroll-link').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                
-                if (targetElement) {
-                    // Calculate offset for fixed header
-                    const headerHeight = document.querySelector('header').offsetHeight;
-                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
-                    
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
+        // MPA(Multi-Page Application) 스타일의 해시 라우팅 구현
+        function navigate() {
+            // 현재 URL 해시값 가져오기 (없으면 기본값 #hero)
+            const hash = window.location.hash || '#hero';
+            
+            // 네비게이션 메뉴 활성화 효과 처리
+            document.querySelectorAll('.main-nav .nav-link').forEach(link => {
+                if (link.getAttribute('href') === hash) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
                 }
             });
-        });
+
+            // 해당 해시의 페이지(섹션)만 표시하고 나머지는 숨김
+            document.querySelectorAll('.page').forEach(page => {
+                if ('#' + page.id === hash) {
+                    page.classList.add('active');
+                } else {
+                    page.classList.remove('active');
+                }
+            });
+            
+            // 페이지 전환 시 화면 상단으로 이동
+            window.scrollTo(0, 0);
+        }
+
+        // 해시가 변경될 때마다 페이지 전환
+        window.addEventListener('hashchange', navigate);
+        
+        // 페이지 첫 로드 시 현재 해시에 맞는 페이지 표시
+        window.addEventListener('load', navigate);
     </script>
 </body>
 </html>
